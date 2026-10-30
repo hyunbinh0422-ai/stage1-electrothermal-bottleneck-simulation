@@ -208,7 +208,7 @@ def fig6():
     save(fig, 'fig6_cj_vs_cq')
 
 
-def _panel(ax, df, col, ylabel, show_legend):
+def _panel(ax, df, col, ylabel, show_legend, uniform_on_scale=False):
     for family, (color, label) in FAM.items():
         g = df[(df.family == family) & df.converged & df.eligible]
         xs, means, lows, highs = [], [], [], []
@@ -222,17 +222,24 @@ def _panel(ax, df, col, ylabel, show_legend):
     uv = u[col] / u.beta
     ax.axhline(0, color='gray', lw=.6)
     ax.set_xscale('log'); ax.set_ylabel(ylabel)
-    ax.text(.02, .95, f'uniform (off scale): {uv.min():+.2f} to {uv.max():+.2f}', transform=ax.transAxes,
-            va='top', fontsize=5.3, bbox=dict(fc='white', ec='gray', lw=.4, pad=1.5))
+    if uniform_on_scale:
+        ax.plot(u.beta, uv, 's--', color='k', ms=2.2, lw=.8, label='Uniform')
+    else:
+        ax.text(.02, .95, f'uniform (off scale): {uv.min():+.2f} to {uv.max():+.2f}', transform=ax.transAxes,
+                va='top', fontsize=5.3, bbox=dict(fc='white', ec='gray', lw=.4, pad=1.5))
     if show_legend: ax.legend(loc='lower right', ncol=2)
 
 
 def _feedback_fig(df, prefix, name):
+    """(a) top-1% heat fraction F1 (grid-converged slope), (b) total current I."""
     fig, axs = plt.subplots(2, 1, figsize=(W_IN, 3.2), layout='constrained', sharex=True)
-    _panel(axs[0], df, prefix + 'C_J_p999', r'$C_{J,99.9}$: change / $\beta$', True)
-    _panel(axs[1], df, prefix + 'heat_frac_top1', r'$F_1$: change / $\beta$', False)
+    _panel(axs[0], df, prefix + 'heat_frac_top1', r'$F_1$: change / $\beta$', True)
+    _panel(axs[1], df, prefix + 'I_phys', r'$I$: change / $\beta$', False, uniform_on_scale=True)
+    lo, hi = axs[0].get_ylim(); m = max(abs(lo), abs(hi), .12); axs[0].set_ylim(-m, m)
+    lo, hi = axs[1].get_ylim(); axs[1].set_ylim(min(lo, -.8), max(hi, .05))
+    axs[1].legend(handles=[Line2D([], [], color='k', ls='--', marker='s', ms=2.2, lw=.8, label='Uniform')],
+                  loc='lower right')
     for ax, tag in zip(axs, ['(a)', '(b)']):
-        lo, hi = ax.get_ylim(); m = max(abs(lo), abs(hi), .12); ax.set_ylim(-m, m)
         ax.text(.98, .95, tag, transform=ax.transAxes, ha='right', va='top', fontweight='bold')
     axs[1].set_xlabel(r'$\beta$ (1)')
     save(fig, name)

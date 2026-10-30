@@ -34,6 +34,7 @@ paired and bootstrap statistics, and the thesis figures.
 | `coupled.py` | Low-field thermal coupling (reference) |
 | `fieldcoupled.py` | Velocity saturation: low field, field only, field + temperature at the same voltage |
 | `analysis.py` | RQ4: feedback slopes K and bootstrap intervals |
+| `grid_feedback.py` | Grid sensitivity of K (w = 4, 8, 12 um; three grids) |
 | `figures.py`, `paper_figures.py`, `draw_fig1_fig2.py` | Result figures, single-column thesis figures, concept/procedure drawings |
 | `report.py`, `run_all.py` | Gate report and command-line entry point |
 
@@ -46,6 +47,7 @@ python -m pip install -r requirements.txt
 python -m pytest -q                     # 31 tests
 python -m stage2.run_all --part all     # full Stage 2 run, about 30 minutes
 python -m stage2.paper_figures          # thesis figures -> results_stage2_v2/figures_paper/
+python -m stage2.grid_feedback          # grid sensitivity of K, about 10 minutes
 ```
 
 Parts can also be run one at a time in this order:
@@ -72,11 +74,11 @@ Bootstrap seed and instance seeds are fixed in `stage2/config.py`, so a rerun re
 
 ## AI use
 
-Stage 2 code was drafted with Codex (OpenAI) and corrected with Claude (Anthropic).
-The figures were produced with Claude. The researcher decided the research questions, analysis
-direction and interpretation, and is responsible for the results.
+Stage 2 code was drafted with Codex (OpenAI) and corrected with Claude (Anthropic). 
+The figures were produced with Claude.
+The researcher decided the research questions, analysis direction and interpretation, and is responsible for the results.
 
 ## Citation
 
-황현빈, *Electrothermal bottleneck simulation code*, GitHub repository, 2026.
-https://github.com/hyunbinh0422-ai/stage1-electrothermal-bottleneck-simulation
+황현빈, *electrothermal-bottleneck-simulation*, GitHub repository, 2026.
+https://github.com/hyunbinh0422-ai/electrothermal-bottleneck-simulation
